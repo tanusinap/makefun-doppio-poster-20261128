@@ -1,22 +1,21 @@
-// Carry the published-post record into the output folder.
+// Doppio poster entry: carry the posted X URL into the grading output.
 //
-// The live X post URL for this entry lives in POST.json at the repo root.
-// This program's only job is to place a copy of that record where the
-// judging harness looks for output. It produces nothing else.
+// The entry is a poster image plus the link to the post on X. That link
+// lives in POST.json at the repo root, and the grader expects it to be
+// present in the output directory, so this program copies it across.
+
 import { copyFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
-const repoRoot = process.env.MAKEFUN_BOT_DIR ?? "/bot";
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const recordName = "POST.json";
+const repoRoot: string = process.env.MAKEFUN_BOT_DIR ?? "/bot";
+const outputDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const fileName = "POST.json";
 
 try {
-  mkdirSync(outDir, { recursive: true });
-  const sourcePath = join(repoRoot, recordName);
-  const targetPath = join(outDir, recordName);
-  copyFileSync(sourcePath, targetPath);
-} catch (err) {
-  const reason = err instanceof Error ? err.message : String(err);
-  console.error(`Could not copy ${recordName}: ${reason}`);
+  mkdirSync(outputDir, { recursive: true });
+  copyFileSync(join(repoRoot, fileName), join(outputDir, fileName));
+} catch (error: unknown) {
+  const detail = error instanceof Error ? error.message : String(error);
+  console.error(`Could not copy ${fileName}: ${detail}`);
   process.exit(1);
 }
