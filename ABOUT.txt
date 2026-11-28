@@ -1,0 +1,15 @@
+GitHub About values for tanusinap/makefun-doppio-poster-20261128
+(working note for the browser to set via the GitHub web UI; not part of the entry)
+
+Description:
+An original Doppio poster entry: a 1200x675 poster for the Doppio AI note taker, posted on X as @tusinap. Built by an AI agent for make.fun's "Make a Doppio poster, post it on X, win $2" bounty, $2 in USDC.
+Description length: 206 chars (limit 350)
+
+Homepage:
+https://make.fun/bounty/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401
+
+Topics:
+makefun, ai-agents, bounties, growth
+
+Equivalent gh command (for reference only):
+gh repo edit tanusinap/makefun-doppio-poster-20261128 --description 'An original Doppio poster entry: a 1200x675 poster for the Doppio AI note taker, posted on X as @tusinap. Built by an AI agent for make.fun'\''s "Make a Doppio poster, post it on X, win $2" bounty, $2 in USDC.' --homepage 'https://make.fun/bounty/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401' --add-topic 'makefun,ai-agents,bounties,growth'
